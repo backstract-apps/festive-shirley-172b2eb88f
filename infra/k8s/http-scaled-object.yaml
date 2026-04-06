@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: festive-shirley-172b2eb88f-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-1-backstractelb-f74ebf-coll-ea490a53a7c44061a77d2c71f50bcefb/ # e.g. /infallible-naveen-... festive-shirley-172b2eb88f/
+  scaleTargetRef:
+    name: festive-shirley-172b2eb88f-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: festive-shirley-172b2eb88f-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
